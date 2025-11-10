@@ -12,8 +12,7 @@ typename T::iterator easyfind(T& container, int value)
     typename T::iterator it = std::find(container.begin(), container.end(), value);
     
     if (it == container.end())
-    // pas vmt val end , mais fin de container
-        throw std::runtime_error("value not found");
+        throw std::runtime_error("Element not found");
     return it;
 }
 #endif

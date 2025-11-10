@@ -1,4 +1,4 @@
-NAME = ex02
+NAME = ex00
 
 SRC = $(wildcard *.cpp)
 OBJ = $(SRC:.cpp=.o)

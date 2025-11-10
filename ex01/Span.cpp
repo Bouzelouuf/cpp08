@@ -1,10 +1,10 @@
 #include "Span.hpp"
 
-Span::Span(unsigned int max): max_size(max){}
+Span::Span(unsigned int n): max_size(n){}
 
 Span::~Span(){}
 
-Span::Span(const Span& other): max_size(other.max_size), nums(other.nums){}
+Span::Span(const Span& other): nums(other.nums), max_size(other.max_size){}
 
 Span& Span::operator=(const Span& other)
 {
@@ -16,20 +16,18 @@ Span& Span::operator=(const Span& other)
     return (*this);
 }
 
-
-
 void Span::addNumber(unsigned int nb)
 {
     if (nums.size() < max_size)
         nums.push_back(nb);
     else
-        throw std::runtime_error("ya deja trop de nbS!");
+        throw std::runtime_error("Span is already full");
 }
 
 unsigned int Span::longestSpan()
 {
     if (nums.size() < 2)
-        throw std::runtime_error("pas assez de nbrs");
+        throw std::runtime_error("Not enough numbers to calculate span");
     std::vector<int>::iterator min = std::min_element(nums.begin(), nums.end());
     std::vector<int>::iterator max = std::max_element(nums.begin(), nums.end());
     return *max - *min;
@@ -38,7 +36,7 @@ unsigned int Span::longestSpan()
 unsigned int Span::shortestSpan()
 {
     if (nums.size() < 2)
-        throw std::runtime_error("pas assez de nbrs");
+        throw std::runtime_error("Not enough numbers to calculate span");
     std::vector<int> sorted = nums;
     std::sort(sorted.begin(), sorted.end());
     int span = sorted[1] - sorted[0];
